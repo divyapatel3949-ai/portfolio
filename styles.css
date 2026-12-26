@@ -4,7 +4,7 @@
    ========================================================================== */
 
 :root {
-  --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
@@ -143,10 +143,13 @@ ul { list-style: none; }
 .accent { color: var(--accent-text); }
 
 .gradient-text {
+  display: inline-block;
   background: linear-gradient(135deg, var(--hero-grad-1) 0%, var(--hero-grad-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 /* Scroll Progress Bar */
@@ -455,11 +458,25 @@ ul { list-style: none; }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin-bottom: 12px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.hero-greeting {
+  display: block;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-soft);
+  margin-bottom: 4px;
+}
+
+.hero-name-line {
+  display: inline-block;
+  line-height: 1.16;
 }
 
 .hero-typing-row {
