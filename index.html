@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divya Patel — Full-Stack Developer &amp; Data Science Enthusiast</title>
+  <meta name="description" content="Portfolio of Divya Patel — B.Tech CS (Data Science) undergraduate building modern full-stack web applications with MERN, Laravel, Bootstrap 5, and machine learning solutions." />
+  <meta name="author" content="Divya Patel" />
+  <meta property="og:title" content="Divya Patel — Full-Stack &amp; Data Science Portfolio" />
+  <meta property="og:description" content="Explore Divya Patel's full-stack projects across MERN, Laravel, Bootstrap 5, Python ML, and SQL databases." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://portfoliodivya.vercel.app/" />
+  <meta property="og:image" content="assets/profile.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%2300e5b0'%3EDP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-grid"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo" id="navLogo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        <span id="navBrandText">Divya Patel</span><span class="accent">.</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#stacks" class="nav-link">Stacks</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-profile-trigger" id="openProfileStudioBtn" title="Change or customize profile">
+          <img src="assets/profile.png" alt="" class="mini-avatar" id="navMiniAvatar" />
+          <span class="profile-trigger-text">Profile</span>
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="status-pill reveal-immediate">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroBadgeText">OPEN TO FULL-STACK &amp; DATA SCIENCE ROLES</span>
+          </div>
+
+          <h1 class="hero-title reveal-immediate">
+            Hi, I'm <span class="gradient-text" id="heroName">Divya Patel</span>
+          </h1>
+
+          <div class="hero-typing-row reveal-immediate" aria-live="polite">
+            <span class="typing-prefix">&gt;</span>
+            <span class="typed-text" id="typedText">Full-Stack Web Developer</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-tagline reveal-immediate" id="heroTagline">
+            B.Tech CS (Data Science) undergraduate building scalable full-stack web apps with <strong>MERN Stack</strong>, <strong>Laravel &amp; PHP</strong>, and <strong>Bootstrap 5</strong> — backed by strong foundations in DSA, SQL, and Machine Learning.
+          </p>
+
+          <!-- Role / Profile Persona Quick Switcher -->
+          <div class="persona-switcher reveal-immediate" role="group" aria-label="Switch portfolio focus profile">
+            <span class="persona-label"><i class="fa-solid fa-user-gear"></i> Focus:</span>
+            <button type="button" class="persona-chip active" data-persona="fullstack">Full Stack &amp; DS</button>
+            <button type="button" class="persona-chip" data-persona="mern">MERN</button>
+            <button type="button" class="persona-chip" data-persona="laravel">Laravel</button>
+            <button type="button" class="persona-chip" data-persona="datascience">Data Science</button>
+          </div>
+
+          <div class="hero-pills reveal-immediate" id="heroPills">
+            <span><i class="fa-brands fa-react"></i> MERN Stack</span>
+            <span><i class="fa-brands fa-laravel"></i> Laravel &amp; PHP</span>
+            <span><i class="fa-brands fa-bootstrap"></i> Bootstrap 5</span>
+            <span><i class="fa-solid fa-brain"></i> ML &amp; SQL</span>
+          </div>
+
+          <div class="hero-cta reveal-immediate">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-rocket"></i> Explore Projects
+            </a>
+            <a href="https://drive.google.com/file/d/1ZcFpIi4l73_hTd-Zu_bOgdJc4flkuklA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="heroResumeLink">
+              <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+            </a>
+            <button type="button" class="btn btn-ghost" id="heroChangeProfileBtn">
+              <i class="fa-solid fa-camera-rotate"></i> Change Profile
+            </button>
+          </div>
+
+          <div class="hero-socials reveal-immediate">
+            <a href="https://github.com/divyapatel3949-ai" target="_blank" rel="noopener noreferrer" class="social-pill" id="heroGithubLink" aria-label="GitHub profile">
+              <i class="fa-brands fa-github"></i><span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/divya-patel-76446a343" target="_blank" rel="noopener noreferrer" class="social-pill" id="heroLinkedinLink" aria-label="LinkedIn profile">
+              <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span>
+            </a>
+            <a href="https://hackerrank.com/divyapatel3949" target="_blank" rel="noopener noreferrer" class="social-pill" id="heroHackerrankLink" aria-label="HackerRank profile">
+              <i class="fa-brands fa-hackerrank"></i><span>HackerRank</span>
+            </a>
+            <a href="mailto:divyapatel3949@gmail.com" class="social-pill" id="heroEmailLink" aria-label="Send email">
+              <i class="fa-solid fa-envelope"></i><span>Email</span>
+            </a>
+          </div>
+
+          <div class="hero-stats reveal-immediate">
+            <div class="stat-item">
+              <span class="stat-number" id="statCgpa">8.0</span>
+              <span class="stat-label">CGPA / 10</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="5" data-suffix="+">5+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="4">4</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="3">3</span>
+              <span class="stat-label">Full Stacks</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-immediate">
+          <div class="avatar-showcase">
+            <div class="avatar-orbit orbit-1" aria-hidden="true"></div>
+            <div class="avatar-orbit orbit-2" aria-hidden="true"></div>
+
+            <div class="avatar-frame">
+              <img src="assets/profile.png" alt="Divya Patel" id="heroAvatarImg" class="hero-avatar" />
+              <button type="button" class="avatar-edit-overlay" id="avatarEditBtn" aria-label="Change profile photo or details">
+                <i class="fa-solid fa-camera"></i>
+                <span>Change Photo</span>
+              </button>
+            </div>
+
+            <div class="floating-badge fb-1" title="MERN Stack">
+              <i class="fa-brands fa-react"></i><span>MERN</span>
+            </div>
+            <div class="floating-badge fb-2" title="Laravel &amp; PHP">
+              <i class="fa-brands fa-laravel"></i><span>Laravel</span>
+            </div>
+            <div class="floating-badge fb-3" title="Bootstrap 5">
+              <i class="fa-brands fa-bootstrap"></i><span>Bootstrap</span>
+            </div>
+            <div class="floating-badge fb-4" title="Python &amp; Machine Learning">
+              <i class="fa-brands fa-python"></i><span>ML / SQL</span>
+            </div>
+          </div>
+
+          <div class="profile-meta-card">
+            <div class="meta-card-row">
+              <i class="fa-solid fa-location-dot accent"></i>
+              <span id="heroLocationText">Kanpur, Uttar Pradesh, India</span>
+            </div>
+            <div class="meta-card-row">
+              <i class="fa-solid fa-graduation-cap accent"></i>
+              <span>B.Tech CS (DS) · 2023–2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / INTRODUCTION</span>
+          <h2 class="section-title">About <span class="accent">Me</span></h2>
+          <p class="section-subtitle">Blending full-stack engineering with data-driven problem solving</p>
+        </div>
+
+        <div class="about-bento">
+          <div class="bento-card bento-story reveal">
+            <div class="card-icon-head">
+              <i class="fa-solid fa-code-branch"></i>
+              <h3>My Journey</h3>
+            </div>
+            <p id="aboutBioPrimary">
+              I'm a B.Tech Computer Science (Data Science) student at Maharana Pratap Engineering College, Kanpur. My journey began with curiosity about how software works under the hood and evolved into building end-to-end web applications and machine learning solutions.
+            </p>
+            <p id="aboutBioSecondary">
+              Alongside strong computer science fundamentals in C++, DSA, OOP, and SQL/DBMS, I build responsive, production-ready interfaces and APIs across the <strong>MERN stack</strong>, <strong>Laravel (PHP + MySQL)</strong>, and <strong>Bootstrap 5</strong>.
+            </p>
+            <div class="about-highlights">
+              <div class="mini-highlight">
+                <i class="fa-solid fa-layer-group"></i>
+                <div>
+                  <strong>Full-Stack Ready</strong>
+                  <span>Frontend UI, REST APIs, Auth &amp; Relational/NoSQL DBs</span>
+                </div>
+              </div>
+              <div class="mini-highlight">
+                <i class="fa-solid fa-chart-line"></i>
+                <div>
+                  <strong>Data &amp; ML Mindset</strong>
+                  <span>Analytics, image classification &amp; structured data design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card bento-info reveal">
+            <div class="card-icon-head">
+              <i class="fa-solid fa-id-card"></i>
+              <h3>Quick Info</h3>
+            </div>
+            <ul class="info-list">
+              <li>
+                <span class="info-key"><i class="fa-solid fa-building-columns"></i> University</span>
+                <span class="info-val">Maharana Pratap Engineering College</span>
+              </li>
+              <li>
+                <span class="info-key"><i class="fa-solid fa-user-graduate"></i> Degree</span>
+                <span class="info-val">B.Tech CS (Data Science) · 2023–2027</span>
+              </li>
+              <li>
+                <span class="info-key"><i class="fa-solid fa-award"></i> CGPA</span>
+                <span class="info-val" id="aboutCgpaVal">8.0 / 10</span>
+              </li>
+              <li>
+                <span class="info-key"><i class="fa-solid fa-map-pin"></i> Location</span>
+                <span class="info-val" id="aboutLocationVal">Kanpur, Uttar Pradesh, India</span>
+              </li>
+              <li>
+                <span class="info-key"><i class="fa-solid fa-briefcase"></i> Focus</span>
+                <span class="info-val" id="aboutFocusVal">MERN · Laravel · Bootstrap · ML</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bento-card bento-soft reveal">
+            <div class="card-icon-head">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <h3>Core Strengths</h3>
+            </div>
+            <div class="chip-cloud">
+              <span class="soft-chip"><i class="fa-solid fa-comments"></i> Communication</span>
+              <span class="soft-chip"><i class="fa-solid fa-puzzle-piece"></i> Problem Solving</span>
+              <span class="soft-chip"><i class="fa-solid fa-people-group"></i> Team Work</span>
+              <span class="soft-chip"><i class="fa-solid fa-flag"></i> Leadership</span>
+              <span class="soft-chip"><i class="fa-solid fa-bolt"></i> Fast Learner</span>
+              <span class="soft-chip"><i class="fa-solid fa-clock"></i> Time Management</span>
+            </div>
+          </div>
+
+          <div class="bento-card bento-goal reveal">
+            <div class="card-icon-head">
+              <i class="fa-solid fa-bullseye"></i>
+              <h3>Career Goal</h3>
+            </div>
+            <p>
+              To contribute as a <strong>Full-Stack Software Engineer</strong> or <strong>Data Science Developer</strong> where I can ship reliable products, craft clean user experiences, and continuously grow with modern web &amp; AI technologies.
+            </p>
+            <div class="goal-actions">
+              <a href="#contact" class="inline-link">Let's collaborate <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Stack Specialties Section -->
+    <section class="section section-alt" id="stacks">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / FULL-STACK EXPERTISE</span>
+          <h2 class="section-title">Development <span class="accent">Stacks</span></h2>
+          <p class="section-subtitle">End-to-end engineering across modern web ecosystems and data science</p>
+        </div>
+
+        <div class="stacks-grid">
+          <article class="stack-card reveal" data-stack="mern">
+            <div class="stack-top">
+              <div class="stack-icon-wrap mern-glow">
+                <i class="fa-brands fa-react"></i>
+              </div>
+              <span class="stack-badge">JavaScript Full Stack</span>
+            </div>
+            <h3>MERN Stack</h3>
+            <p class="stack-desc">
+              Single-page apps and RESTful backends with MongoDB, Express.js, React.js, and Node.js — featuring JWT authentication, state management, and responsive dashboards.
+            </p>
+            <div class="stack-tech-row">
+              <span>MongoDB</span><span>Express.js</span><span>React.js</span><span>Node.js</span>
+            </div>
+            <ul class="stack-points">
+              <li><i class="fa-solid fa-check"></i> REST API design &amp; middleware security</li>
+              <li><i class="fa-solid fa-check"></i> Reusable React components &amp; hooks</li>
+              <li><i class="fa-solid fa-check"></i> Mongoose schema modeling &amp; aggregation</li>
+            </ul>
+            <button type="button" class="stack-filter-link" data-jump-project="mern">
+              See MERN Projects <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <article class="stack-card reveal" data-stack="laravel">
+            <div class="stack-top">
+              <div class="stack-icon-wrap laravel-glow">
+                <i class="fa-brands fa-laravel"></i>
+              </div>
+              <span class="stack-badge">PHP MVC Framework</span>
+            </div>
+            <h3>Laravel Full Stack</h3>
+            <p class="stack-desc">
+              Clean MVC web platforms with PHP 8, Laravel, Eloquent ORM, Blade templates, and MySQL — ideal for e-commerce, admin panels, RBAC portals, and rapid backend delivery.
+            </p>
+            <div class="stack-tech-row">
+              <span>Laravel</span><span>PHP 8</span><span>MySQL</span><span>Blade</span>
+            </div>
+            <ul class="stack-points">
+              <li><i class="fa-solid fa-check"></i> Migrations, seeders &amp; Eloquent relationships</li>
+              <li><i class="fa-solid fa-check"></i> Authentication, validation &amp; CSRF protection</li>
+              <li><i class="fa-solid fa-check"></i> Admin CRUD panels &amp; API resources</li>
+            </ul>
+            <button type="button" class="stack-filter-link" data-jump-project="laravel">
+              See Laravel Projects <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <article class="stack-card reveal" data-stack="bootstrap">
+            <div class="stack-top">
+              <div class="stack-icon-wrap bootstrap-glow">
+                <i class="fa-brands fa-bootstrap"></i>
+              </div>
+              <span class="stack-badge">Responsive UI System</span>
+            </div>
+            <h3>Bootstrap 5 &amp; UI</h3>
+            <p class="stack-desc">
+              Mobile-first, accessible interfaces using Bootstrap 5 grid, utility classes, modals, forms, and custom CSS themes for fast prototyping and polished cross-device layouts.
+            </p>
+            <div class="stack-tech-row">
+              <span>Bootstrap 5</span><span>HTML5</span><span>CSS3</span><span>JS ES6+</span>
+            </div>
+            <ul class="stack-points">
+              <li><i class="fa-solid fa-check"></i> Responsive grid &amp; adaptive breakpoints</li>
+              <li><i class="fa-solid fa-check"></i> Custom dark/light variables &amp; components</li>
+              <li><i class="fa-solid fa-check"></i> Interactive forms, tables &amp; offcanvas menus</li>
+            </ul>
+            <button type="button" class="stack-filter-link" data-jump-project="bootstrap">
+              See Bootstrap Projects <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <article class="stack-card reveal" data-stack="ml">
+            <div class="stack-top">
+              <div class="stack-icon-wrap ml-glow">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span class="stack-badge">Data Science &amp; DB</span>
+            </div>
+            <h3>ML &amp; Data Engineering</h3>
+            <p class="stack-desc">
+              Data cleaning, exploratory analysis, SQL querying, and image classification models using Python, NumPy, Pandas, and relational database design principles.
+            </p>
+            <div class="stack-tech-row">
+              <span>Python</span><span>NumPy</span><span>Pandas</span><span>SQL</span>
+            </div>
+            <ul class="stack-points">
+              <li><i class="fa-solid fa-check"></i> Image preprocessing &amp; ML classification</li>
+              <li><i class="fa-solid fa-check"></i> Data visualization &amp; statistical analysis</li>
+              <li><i class="fa-solid fa-check"></i> Normalized DBMS &amp; complex SQL queries</li>
+            </ul>
+            <button type="button" class="stack-filter-link" data-jump-project="ml">
+              See ML &amp; DB Projects <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / TOOLKIT</span>
+          <h2 class="section-title">Technical <span class="accent">Skills</span></h2>
+          <p class="section-subtitle">Technologies, frameworks, and tools I build with</p>
+        </div>
+
+        <div class="filter-bar reveal" id="skillFilters" role="tablist" aria-label="Filter technical skills">
+          <button type="button" class="filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-skill-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+          <button type="button" class="filter-btn" data-skill-filter="backend" role="tab" aria-selected="false">Backend &amp; Full Stack</button>
+          <button type="button" class="filter-btn" data-skill-filter="database" role="tab" aria-selected="false">Databases</button>
+          <button type="button" class="filter-btn" data-skill-filter="ml" role="tab" aria-selected="false">Data Science</button>
+          <button type="button" class="filter-btn" data-skill-filter="tools" role="tab" aria-selected="false">Core &amp; Tools</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / SELECTED WORK</span>
+          <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
+          <p class="section-subtitle">Full-stack web apps, database systems, and machine learning builds</p>
+        </div>
+
+        <div class="filter-bar reveal" id="projectFilters" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-project-filter="all" role="tab" aria-selected="true">All Projects</button>
+          <button type="button" class="filter-btn" data-project-filter="mern" role="tab" aria-selected="false">MERN</button>
+          <button type="button" class="filter-btn" data-project-filter="laravel" role="tab" aria-selected="false">Laravel</button>
+          <button type="button" class="filter-btn" data-project-filter="bootstrap" role="tab" aria-selected="false">Bootstrap</button>
+          <button type="button" class="filter-btn" data-project-filter="ml" role="tab" aria-selected="false">AI / ML</button>
+          <button type="button" class="filter-btn" data-project-filter="database" role="tab" aria-selected="false">Database</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / ACADEMICS</span>
+          <h2 class="section-title">Education <span class="accent">Timeline</span></h2>
+          <p class="section-subtitle">My academic foundation in computer science and data science</p>
+        </div>
+
+        <div class="education-grid">
+          <article class="edu-card edu-primary reveal">
+            <div class="edu-year">2023 – 2027</div>
+            <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>B.Tech – CS with Data Science</h3>
+            <p class="edu-school">Maharana Pratap Engineering College, Kanpur</p>
+            <p class="edu-desc">Focused on Data Structures &amp; Algorithms, OOP, DBMS, SQL, Machine Learning, and Full-Stack Web Engineering.</p>
+            <span class="edu-score"><i class="fa-solid fa-star"></i> CGPA: <span id="eduCgpaText">8.0</span>/10</span>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-year">2023</div>
+            <div class="edu-icon"><i class="fa-solid fa-school"></i></div>
+            <h3>Intermediate (Class 12th)</h3>
+            <p class="edu-school">Vidya Sanskar Public School</p>
+            <p class="edu-desc">Completed senior secondary education with strong analytical and science fundamentals.</p>
+            <span class="edu-score"><i class="fa-solid fa-award"></i> Score: 75%</span>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-year">2021</div>
+            <div class="edu-icon"><i class="fa-solid fa-book-open"></i></div>
+            <h3>High School (Class 10th)</h3>
+            <p class="edu-school">Dehradoon Public School, Varanasi</p>
+            <p class="edu-desc">Built a solid foundation in mathematics, science, and computer fundamentals.</p>
+            <span class="edu-score edu-score-muted"><i class="fa-solid fa-circle-check"></i> Completed</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Achievements Section -->
+    <section class="section section-alt" id="credentials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / CREDENTIALS</span>
+          <h2 class="section-title">Certifications &amp; <span class="accent">Highlights</span></h2>
+          <p class="section-subtitle">Verified learning milestones and competitive achievements</p>
+        </div>
+
+        <div class="credentials-layout">
+          <div class="cred-column reveal">
+            <h3 class="sub-heading"><i class="fa-solid fa-certificate accent"></i> Certifications</h3>
+            <div class="cert-list">
+              <article class="cert-card">
+                <div class="cert-badge ibm"><i class="fa-solid fa-chart-pie"></i></div>
+                <div>
+                  <h4>Data Visualization Using Python</h4>
+                  <p>IBM · Verified Credential</p>
+                </div>
+              </article>
+              <article class="cert-card">
+                <div class="cert-badge hr"><i class="fa-brands fa-hackerrank"></i></div>
+                <div>
+                  <h4>SQL – Intermediate Level Certification</h4>
+                  <p>HackerRank · Relational Queries &amp; Joins</p>
+                </div>
+              </article>
+              <article class="cert-card">
+                <div class="cert-badge code"><i class="fa-solid fa-laptop-code"></i></div>
+                <div>
+                  <h4>CODE-O-FIESTA</h4>
+                  <p>Competitive Coding Event Participant</p>
+                </div>
+              </article>
+              <article class="cert-card">
+                <div class="cert-badge tata"><i class="fa-solid fa-trophy"></i></div>
+                <div>
+                  <h4>Tata Crucible Campus Quiz – 2025</h4>
+                  <p>Tata Group · National Campus Quiz</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="cred-column reveal">
+            <h3 class="sub-heading"><i class="fa-solid fa-medal accent"></i> Key Milestones</h3>
+            <div class="achievement-list">
+              <article class="achievement-card">
+                <span class="ach-num">01</span>
+                <div>
+                  <h4>Consistent Academic Performance</h4>
+                  <p>Maintained an <strong>8.0/10 CGPA</strong> in B.Tech Computer Science (Data Science) while actively building projects.</p>
+                </div>
+              </article>
+              <article class="achievement-card">
+                <span class="ach-num">02</span>
+                <div>
+                  <h4>Full-Stack Expansion</h4>
+                  <p>Expanded engineering skillset across <strong>MERN Stack</strong>, <strong>Laravel MVC</strong>, and <strong>Bootstrap 5</strong> responsive UI architecture.</p>
+                </div>
+              </article>
+              <article class="achievement-card">
+                <span class="ach-num">03</span>
+                <div>
+                  <h4>Applied AI &amp; Database Engineering</h4>
+                  <p>Delivered real-time leaf disease classification and normalized multi-table student management applications.</p>
+                </div>
+              </article>
+              <article class="achievement-card">
+                <span class="ach-num">04</span>
+                <div>
+                  <h4>National Quiz &amp; Coding Exposure</h4>
+                  <p>Represented analytical thinking and teamwork at Tata Crucible Campus Quiz 2025 and CODE-O-FIESTA.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 / CONNECT</span>
+          <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+          <p class="section-subtitle">Open for internships, full-stack projects, and collaboration</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-text">
+                <span class="contact-label">Email</span>
+                <a href="mailto:divyapatel3949@gmail.com" id="contactEmailLink">divyapatel3949@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="contactEmailLink" title="Copy email" aria-label="Copy email address">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <div class="contact-card-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-text">
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919696457733" id="contactPhoneLink">+91-9696457733</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="contactPhoneLink" title="Copy phone" aria-label="Copy phone number">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+
+            <div class="contact-card-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-text">
+                <span class="contact-label">Location</span>
+                <span id="contactLocationText">Kanpur, Uttar Pradesh, India</span>
+              </div>
+            </div>
+
+            <div class="contact-socials-box">
+              <p class="small-label">Find me online</p>
+              <div class="social-grid">
+                <a href="https://github.com/divyapatel3949-ai" target="_blank" rel="noopener noreferrer" class="social-card" id="contactGithubLink">
+                  <i class="fa-brands fa-github"></i><span>GitHub</span>
+                </a>
+                <a href="https://linkedin.com/in/divya-patel-76446a343" target="_blank" rel="noopener noreferrer" class="social-card" id="contactLinkedinLink">
+                  <i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span>
+                </a>
+                <a href="https://hackerrank.com/divyapatel3949" target="_blank" rel="noopener noreferrer" class="social-card" id="contactHackerrankLink">
+                  <i class="fa-brands fa-hackerrank"></i><span>HackerRank</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/divyapatel3949@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New Portfolio Inquiry!" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" name="name" placeholder="e.g. Rohan Sharma" required />
+              </div>
+              <div class="form-group">
+                <label for="senderEmail">Your Email</label>
+                <input type="email" id="senderEmail" name="email" placeholder="rohan@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="senderSubject">Subject</label>
+              <input type="text" id="senderSubject" name="subject" placeholder="Full-Stack Opportunity / Collaboration" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" rows="5" placeholder="Tell me about your project, role, or idea..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="contactSubmitBtn">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-dot" aria-hidden="true"></span>
+          <span id="footerNameText">Divya Patel</span><span class="accent">.</span>
+        </a>
+        <p id="footerRoleText">Full-Stack Developer (MERN · Laravel · Bootstrap) &amp; Data Science Enthusiast</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#stacks">Stacks</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://github.com/divyapatel3949-ai" target="_blank" rel="noopener noreferrer" aria-label="GitHub" id="footerGithubLink"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/divya-patel-76446a343" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" id="footerLinkedinLink"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://hackerrank.com/divyapatel3949" target="_blank" rel="noopener noreferrer" aria-label="HackerRank" id="footerHackerrankLink"><i class="fa-brands fa-hackerrank"></i></a>
+        <a href="mailto:divyapatel3949@gmail.com" aria-label="Email" id="footerEmailLink"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="footerYear">2026</span> <span id="footerCopyName">Divya Patel</span>. Crafted with clean code &amp; passion.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeProjectModalBtn" aria-label="Close project details">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Profile Studio Drawer (Change Profile / Photo / Theme / Personas) -->
+  <div class="drawer-backdrop" id="profileStudioBackdrop" hidden></div>
+  <aside class="profile-drawer" id="profileStudioDrawer" role="dialog" aria-modal="true" aria-labelledby="profileStudioTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="profileStudioTitle"><i class="fa-solid fa-user-pen accent"></i> Profile Studio</h2>
+        <p>Change photo, switch profiles, edit details &amp; customize theme</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeProfileStudioBtn" aria-label="Close Profile Studio">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Profile Studio tabs">
+      <button type="button" class="drawer-tab active" data-drawer-tab="photo" role="tab" aria-selected="true">
+        <i class="fa-solid fa-image"></i> Photo &amp; Theme
+      </button>
+      <button type="button" class="drawer-tab" data-drawer-tab="details" role="tab" aria-selected="false">
+        <i class="fa-solid fa-pen-to-square"></i> Edit Details
+      </button>
+      <button type="button" class="drawer-tab" data-drawer-tab="profiles" role="tab" aria-selected="false">
+        <i class="fa-solid fa-users"></i> Switch Profiles
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1: Photo & Theme -->
+      <div class="drawer-panel active" data-drawer-panel="photo">
+        <div class="photo-editor-box">
+          <div class="photo-preview-wrap">
+            <img src="assets/profile.png" alt="Preview" id="studioAvatarPreview" />
+          </div>
+          <div class="photo-controls">
+            <label class="btn btn-primary btn-sm upload-label">
+              <i class="fa-solid fa-upload"></i> Upload Photo
+              <input type="file" id="avatarFileInput" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetPhotoBtn">
+              <i class="fa-solid fa-rotate-left"></i> Default Photo
+            </button>
+          </div>
+          <p class="helper-text">JPG, PNG or WebP — auto-optimized and saved locally in your browser.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="avatarUrlInput">Or paste an image URL</label>
+          <div class="input-with-btn">
+            <input type="url" id="avatarUrlInput" placeholder="https://example.com/my-photo.jpg" />
+            <button type="button" class="btn btn-secondary btn-sm" id="applyAvatarUrlBtn">Apply</button>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="avatarFitSelect">Photo Fit</label>
+            <select id="avatarFitSelect">
+              <option value="cover">Cover (Crop to fill)</option>
+              <option value="contain">Contain (Show full)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="avatarPositionSelect">Focus Position</label>
+            <select id="avatarPositionSelect">
+              <option value="center top">Top (Face focus)</option>
+              <option value="center center">Center</option>
+              <option value="center bottom">Bottom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Quick Avatar Presets</label>
+          <div class="avatar-preset-grid" id="avatarPresetGrid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Accent Color Theme</label>
+          <div class="accent-swatches" id="accentSwatches">
+            <button type="button" class="swatch active" data-accent="teal" style="--swatch:#00e5b0" title="Emerald Teal" aria-label="Emerald Teal theme"></button>
+            <button type="button" class="swatch" data-accent="blue" style="--swatch:#38bdf8" title="Electric Sky" aria-label="Electric Sky theme"></button>
+            <button type="button" class="swatch" data-accent="violet" style="--swatch:#a78bfa" title="Soft Violet" aria-label="Soft Violet theme"></button>
+            <button type="button" class="swatch" data-accent="rose" style="--swatch:#fb7185" title="Coral Rose" aria-label="Coral Rose theme"></button>
+            <button type="button" class="swatch" data-accent="amber" style="--swatch:#f59e0b" title="Warm Amber" aria-label="Warm Amber theme"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Edit Details -->
+      <div class="drawer-panel" data-drawer-panel="details">
+        <form id="profileDetailsForm" class="studio-form">
+          <div class="field-group">
+            <label for="editName">Full Name</label>
+            <input type="text" id="editName" placeholder="Divya Patel" required />
+          </div>
+          <div class="field-group">
+            <label for="editBadge">Status Badge</label>
+            <input type="text" id="editBadge" placeholder="OPEN TO FULL-STACK & DATA SCIENCE ROLES" />
+          </div>
+          <div class="field-group">
+            <label for="editTagline">Hero Headline / Bio</label>
+            <textarea id="editTagline" rows="3" placeholder="Write a short bio..."></textarea>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="editLocation">Location</label>
+              <input type="text" id="editLocation" placeholder="Kanpur, UP, India" />
+            </div>
+            <div class="field-group">
+              <label for="editCgpa">CGPA</label>
+              <input type="text" id="editCgpa" placeholder="8.0" />
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="editEmail">Email</label>
+              <input type="email" id="editEmail" placeholder="you@example.com" />
+            </div>
+            <div class="field-group">
+              <label for="editPhone">Phone</label>
+              <input type="text" id="editPhone" placeholder="+91-9696457733" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="editGithub">GitHub URL</label>
+            <input type="url" id="editGithub" placeholder="https://github.com/username" />
+          </div>
+          <div class="field-group">
+            <label for="editLinkedin">LinkedIn URL</label>
+            <input type="url" id="editLinkedin" placeholder="https://linkedin.com/in/username" />
+          </div>
+          <div class="field-group">
+            <label for="editHackerrank">HackerRank URL</label>
+            <input type="url" id="editHackerrank" placeholder="https://hackerrank.com/username" />
+          </div>
+          <div class="field-group">
+            <label for="editResume">Resume Link</label>
+            <input type="url" id="editResume" placeholder="https://drive.google.com/..." />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+          </button>
+        </form>
+      </div>
+
+      <!-- Tab 3: Switch & Manage Profiles -->
+      <div class="drawer-panel" data-drawer-panel="profiles">
+        <div class="field-group">
+          <label>Role Focus Profiles</label>
+          <div class="persona-list" id="drawerPersonaList">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="newProfileLabel">Save Current Setup as Custom Profile</label>
+          <div class="input-with-btn">
+            <input type="text" id="newProfileLabel" placeholder="e.g. Recruiter View" />
+            <button type="button" class="btn btn-primary btn-sm" id="saveCustomProfileBtn">
+              <i class="fa-solid fa-plus"></i> Save
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Saved Custom Profiles</label>
+          <div class="saved-profiles-list" id="savedProfilesList">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+        <div class="backup-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportProfileBtn">
+            <i class="fa-solid fa-download"></i> Export JSON
+          </button>
+          <label class="btn btn-secondary btn-sm upload-label">
+            <i class="fa-solid fa-file-import"></i> Import JSON
+            <input type="file" id="importProfileInput" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-danger btn-sm" id="resetAllProfileBtn">
+            <i class="fa-solid fa-trash-can"></i> Reset All
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
