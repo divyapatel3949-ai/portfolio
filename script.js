@@ -415,14 +415,14 @@
       form.action = `https://formsubmit.co/${encodeURIComponent(p.email)}`;
     }
 
-    // Apply avatar photo + fit + focus position everywhere
+    // Apply avatar photo everywhere
     const avatarSrc = safeUrl(p.avatar, 'assets/profile.png');
-    ['heroAvatarImg', 'navMiniAvatar', 'studioAvatarPreview'].forEach((id) => {
+    ['heroAvatarImg', 'navMiniAvatar'].forEach((id) => {
       const img = document.getElementById(id);
       if (img) {
         img.src = avatarSrc;
-        img.style.objectFit = p.avatarFit || 'cover';
-        img.style.objectPosition = p.avatarPosition || 'center top';
+        img.style.objectFit = 'cover';
+        img.style.objectPosition = 'center center';
       }
     });
 
@@ -442,8 +442,6 @@
     setVal('editLinkedin', p.linkedin);
     setVal('editHackerrank', p.hackerrank);
     setVal('editResume', p.resume);
-    setVal('avatarFitSelect', p.avatarFit || 'cover');
-    setVal('avatarPositionSelect', p.avatarPosition || 'center top');
 
     renderAvatarPresets();
     renderSavedProfiles();
@@ -705,6 +703,7 @@
     drawer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     switchDrawerTab(defaultTab);
+    loadCropImage(safeUrl(currentProfile.avatar, DEFAULT_PROFILE.avatar), 'Current photo loaded');
   }
 
   function closeProfileStudio() {
@@ -728,29 +727,315 @@
     });
   }
 
-  /* ---------- Image Upload Resize Helper (Keeps localStorage Lean) ---------- */
-  function resizeImageFile(file, maxSize = 480) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = reject;
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          let { width, height } = img;
-          const scale = Math.min(1, maxSize / Math.max(width, height));
-          width = Math.round(width * scale);
-          height = Math.round(height * scale);
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.86));
-        };
-        img.src = reader.result;
+  /* ---------- Interactive Circular Avatar Cropper ---------- */
+  const CROP_SIZE = 520;
+  const CROP_CENTER = CROP_SIZE / 2;
+  const CROP_RADIUS = 200;
+
+  const cropState = {
+    img: null,
+    src: '',
+    zoom: 1,
+    offsetX: 0,
+    offsetY: 0,
+    rotation: 0,
+    flipX: 1,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    dirty: false,
+    corsTainted: false
+  };
+
+  function setCropStatus(text) {
+    const el = document.getElementById('cropStatusText');
+    if (el) el.textContent = text;
+  }
+
+  function updateCropControlsUI() {
+    const slider = document.getElementById('cropZoomSlider');
+    const badge = document.getElementById('cropZoomBadge');
+    const flipBtn = document.getElementById('cropFlipXBtn');
+    if (slider) slider.value = String(cropState.zoom);
+    if (badge) badge.textContent = `${Math.round(cropState.zoom * 100)}%`;
+    if (flipBtn) flipBtn.classList.toggle('active', cropState.flipX === -1);
+  }
+
+  function getCropMetrics() {
+    if (!cropState.img) return null;
+    const nw = cropState.img.naturalWidth || cropState.img.width;
+    const nh = cropState.img.naturalHeight || cropState.img.height;
+    const rotated = Math.abs(cropState.rotation % 180) === 90;
+    const effW = rotated ? nh : nw;
+    const effH = rotated ? nw : nh;
+    const diameter = CROP_RADIUS * 2;
+    const baseScale = Math.max(diameter / effW, diameter / effH);
+    const scale = baseScale * cropState.zoom;
+    const drawW = effW * scale;
+    const drawH = effH * scale;
+    const maxOffsetX = Math.max(0, (drawW - diameter) / 2);
+    const maxOffsetY = Math.max(0, (drawH - diameter) / 2);
+    return { nw, nh, baseScale, scale, maxOffsetX, maxOffsetY };
+  }
+
+  function clampCropOffsets() {
+    const m = getCropMetrics();
+    if (!m) return;
+    cropState.offsetX = Math.max(-m.maxOffsetX, Math.min(m.maxOffsetX, cropState.offsetX));
+    cropState.offsetY = Math.max(-m.maxOffsetY, Math.min(m.maxOffsetY, cropState.offsetY));
+  }
+
+  function renderCropCanvas() {
+    const canvas = document.getElementById('cropCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, CROP_SIZE, CROP_SIZE);
+
+    if (!cropState.img) return;
+    const m = getCropMetrics();
+    if (!m) return;
+    clampCropOffsets();
+
+    // Draw transformed image
+    ctx.save();
+    ctx.translate(CROP_CENTER + cropState.offsetX, CROP_CENTER + cropState.offsetY);
+    ctx.rotate((cropState.rotation * Math.PI) / 180);
+    ctx.scale(cropState.flipX * m.scale, m.scale);
+    ctx.drawImage(cropState.img, -m.nw / 2, -m.nh / 2, m.nw, m.nh);
+    ctx.restore();
+
+    // Dark vignette outside circular crop mask
+    ctx.save();
+    ctx.fillStyle = 'rgba(6, 11, 20, 0.62)';
+    ctx.beginPath();
+    ctx.rect(0, 0, CROP_SIZE, CROP_SIZE);
+    ctx.arc(CROP_CENTER, CROP_CENTER, CROP_RADIUS, 0, Math.PI * 2, true);
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle rule-of-thirds guides while dragging
+    if (cropState.dragging) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(CROP_CENTER, CROP_CENTER, CROP_RADIUS, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 1.5;
+      const step = (CROP_RADIUS * 2) / 3;
+      const start = CROP_CENTER - CROP_RADIUS;
+      for (let i = 1; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(start + step * i, start);
+        ctx.lineTo(start + step * i, start + CROP_RADIUS * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(start, start + step * i);
+        ctx.lineTo(start + CROP_RADIUS * 2, start + step * i);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Accent circular ring
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00e5b0';
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(CROP_CENTER, CROP_CENTER, CROP_RADIUS, 0, Math.PI * 2);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+
+    updateCropControlsUI();
+  }
+
+  function resetCropTransform(markDirty = false) {
+    cropState.zoom = 1;
+    cropState.offsetX = 0;
+    cropState.offsetY = 0;
+    cropState.rotation = 0;
+    cropState.flipX = 1;
+    cropState.dirty = markDirty;
+    renderCropCanvas();
+  }
+
+  function loadCropImage(src, statusLabel = 'Drag & zoom to crop', markDirty = false) {
+    return new Promise((resolve) => {
+      if (!src) return resolve(false);
+      const isExternal = /^https?:\/\//i.test(src) && !src.startsWith(window.location.origin);
+      const img = new Image();
+      if (isExternal) img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        cropState.img = img;
+        cropState.src = src;
+        cropState.corsTainted = false;
+        resetCropTransform(markDirty);
+        setCropStatus(statusLabel);
+        resolve(true);
       };
-      reader.readAsDataURL(file);
+      img.onerror = () => {
+        if (isExternal) {
+          // Retry without crossOrigin so preview still loads even if host blocks CORS export
+          const fallbackImg = new Image();
+          fallbackImg.onload = () => {
+            cropState.img = fallbackImg;
+            cropState.src = src;
+            cropState.corsTainted = true;
+            resetCropTransform(markDirty);
+            setCropStatus('Preview loaded (external CORS limit)');
+            resolve(true);
+          };
+          fallbackImg.onerror = () => {
+            showToast('Could not load that image', 'fa-triangle-exclamation');
+            setCropStatus('Failed to load image');
+            resolve(false);
+          };
+          fallbackImg.src = src;
+        } else {
+          showToast('Could not load that image', 'fa-triangle-exclamation');
+          setCropStatus('Failed to load image');
+          resolve(false);
+        }
+      };
+      img.src = src;
+    });
+  }
+
+  function loadCropFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      showToast('Please select a valid image file', 'fa-triangle-exclamation');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      loadCropImage(reader.result, 'Adjust crop & click Apply & Save', true);
+    };
+    reader.onerror = () => showToast('Could not read that file', 'fa-triangle-exclamation');
+    reader.readAsDataURL(file);
+  }
+
+  function exportCroppedAvatar(outputSize = 480) {
+    if (!cropState.img) return null;
+    const m = getCropMetrics();
+    if (!m) return null;
+    const factor = outputSize / (CROP_RADIUS * 2);
+    const out = document.createElement('canvas');
+    out.width = outputSize;
+    out.height = outputSize;
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#0d1526';
+    ctx.fillRect(0, 0, outputSize, outputSize);
+    ctx.save();
+    ctx.translate(outputSize / 2 + cropState.offsetX * factor, outputSize / 2 + cropState.offsetY * factor);
+    ctx.rotate((cropState.rotation * Math.PI) / 180);
+    ctx.scale(cropState.flipX * m.scale * factor, m.scale * factor);
+    ctx.drawImage(cropState.img, -m.nw / 2, -m.nh / 2, m.nw, m.nh);
+    ctx.restore();
+    return out.toDataURL('image/jpeg', 0.9);
+  }
+
+  function initCropperInteractions() {
+    const stage = document.getElementById('cropStage');
+    const slider = document.getElementById('cropZoomSlider');
+    if (!stage) return;
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (!cropState.img) return;
+      cropState.dragging = true;
+      cropState.lastX = e.clientX;
+      cropState.lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+      renderCropCanvas();
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!cropState.dragging || !cropState.img) return;
+      const rect = stage.getBoundingClientRect();
+      const ratio = CROP_SIZE / (rect.width || 260);
+      cropState.offsetX += (e.clientX - cropState.lastX) * ratio;
+      cropState.offsetY += (e.clientY - cropState.lastY) * ratio;
+      cropState.lastX = e.clientX;
+      cropState.lastY = e.clientY;
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+
+    const endDrag = () => {
+      if (!cropState.dragging) return;
+      cropState.dragging = false;
+      renderCropCanvas();
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    // Mouse wheel zoom
+    stage.addEventListener(
+      'wheel',
+      (e) => {
+        if (!cropState.img) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.08 : -0.08;
+        cropState.zoom = Math.max(1, Math.min(3, +(cropState.zoom + delta).toFixed(2)));
+        cropState.dirty = true;
+        renderCropCanvas();
+      },
+      { passive: false }
+    );
+
+    // Drag & drop image file onto cropper stage
+    ['dragenter', 'dragover'].forEach((evt) => {
+      stage.addEventListener(evt, (e) => {
+        e.preventDefault();
+        stage.classList.add('drag-over');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      stage.addEventListener(evt, (e) => {
+        e.preventDefault();
+        stage.classList.remove('drag-over');
+      });
+    });
+    stage.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadCropFile(file);
+    });
+
+    // Zoom slider & buttons
+    slider?.addEventListener('input', (e) => {
+      cropState.zoom = Math.max(1, Math.min(3, parseFloat(e.target.value) || 1));
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+    document.getElementById('cropZoomInBtn')?.addEventListener('click', () => {
+      cropState.zoom = Math.min(3, +(cropState.zoom + 0.15).toFixed(2));
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+    document.getElementById('cropZoomOutBtn')?.addEventListener('click', () => {
+      cropState.zoom = Math.max(1, +(cropState.zoom - 0.15).toFixed(2));
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+
+    // Rotate, Flip & Reset crop view
+    document.getElementById('cropRotateLeftBtn')?.addEventListener('click', () => {
+      cropState.rotation = (cropState.rotation - 90) % 360;
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+    document.getElementById('cropRotateRightBtn')?.addEventListener('click', () => {
+      cropState.rotation = (cropState.rotation + 90) % 360;
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+    document.getElementById('cropFlipXBtn')?.addEventListener('click', () => {
+      cropState.flipX *= -1;
+      cropState.dirty = true;
+      renderCropCanvas();
+    });
+    document.getElementById('cropResetViewBtn')?.addEventListener('click', () => {
+      resetCropTransform(true);
+      setCropStatus('Centered — click Apply & Save');
     });
   }
 
@@ -928,76 +1213,73 @@
       tab.addEventListener('click', () => switchDrawerTab(tab.dataset.drawerTab));
     });
 
-    // Avatar Photo Upload
-    document.getElementById('avatarFileInput')?.addEventListener('change', async (e) => {
+    // Avatar Photo Upload -> Load directly into unified cropper
+    document.getElementById('avatarFileInput')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('Please select a valid image file', 'fa-triangle-exclamation');
-        return;
-      }
-      try {
-        const dataUrl = await resizeImageFile(file);
-        currentProfile.avatar = dataUrl;
-        if (saveJson(STORAGE_KEYS.profile, currentProfile)) {
-          applyProfileToDOM();
-          showToast('Profile photo updated!', 'fa-camera');
-        }
-      } catch {
-        showToast('Could not read that image', 'fa-triangle-exclamation');
-      }
+      if (file) loadCropFile(file);
       e.target.value = '';
     });
 
+    // Apply & Save Cropped Photo
+    document.getElementById('applyCroppedPhotoBtn')?.addEventListener('click', () => {
+      if (!cropState.img) {
+        showToast('Upload or select a photo first', 'fa-triangle-exclamation');
+        return;
+      }
+      let nextAvatar = cropState.src;
+      if (!cropState.corsTainted) {
+        try {
+          const cropped = exportCroppedAvatar(480);
+          if (cropped) nextAvatar = cropped;
+        } catch {
+          showToast('External image blocked cropping — saved URL directly', 'fa-triangle-exclamation');
+        }
+      } else {
+        showToast('External image blocked cropping — saved URL directly', 'fa-circle-info');
+      }
+      currentProfile.avatar = nextAvatar;
+      if (saveJson(STORAGE_KEYS.profile, currentProfile)) {
+        cropState.dirty = false;
+        applyProfileToDOM();
+        setCropStatus('Saved to your profile!');
+        showToast('Profile photo cropped & saved!', 'fa-circle-check');
+      }
+    });
+
     // Reset Default Photo
-    document.getElementById('resetPhotoBtn')?.addEventListener('click', () => {
+    document.getElementById('resetPhotoBtn')?.addEventListener('click', async () => {
       currentProfile.avatar = DEFAULT_PROFILE.avatar;
-      currentProfile.avatarFit = 'cover';
-      currentProfile.avatarPosition = 'center top';
       saveJson(STORAGE_KEYS.profile, currentProfile);
       applyProfileToDOM();
+      await loadCropImage(DEFAULT_PROFILE.avatar, 'Default photo restored', false);
       showToast('Restored default photo', 'fa-rotate-left');
     });
 
-    // Apply Image URL
-    document.getElementById('applyAvatarUrlBtn')?.addEventListener('click', () => {
+    // Load Image URL into Cropper
+    document.getElementById('applyAvatarUrlBtn')?.addEventListener('click', async () => {
       const url = document.getElementById('avatarUrlInput')?.value.trim();
       if (!url || !/^https?:\/\//i.test(url)) {
         showToast('Enter a valid https:// image URL', 'fa-triangle-exclamation');
         return;
       }
-      currentProfile.avatar = url;
-      saveJson(STORAGE_KEYS.profile, currentProfile);
-      applyProfileToDOM();
-      showToast('Profile photo URL applied!', 'fa-image');
+      const ok = await loadCropImage(url, 'Adjust crop & click Apply & Save', true);
+      if (ok) showToast('Image loaded into cropper — click Apply & Save', 'fa-crop-simple');
     });
 
-    // Photo Fit & Position
-    document.getElementById('avatarFitSelect')?.addEventListener('change', (e) => {
-      currentProfile.avatarFit = e.target.value;
-      saveJson(STORAGE_KEYS.profile, currentProfile);
-      applyProfileToDOM();
-    });
-    document.getElementById('avatarPositionSelect')?.addEventListener('change', (e) => {
-      currentProfile.avatarPosition = e.target.value;
-      saveJson(STORAGE_KEYS.profile, currentProfile);
-      applyProfileToDOM();
-    });
-
-    // Avatar Presets
-    document.getElementById('avatarPresetGrid')?.addEventListener('click', (e) => {
+    // Avatar Presets -> Load straight into cropper & preview live
+    document.getElementById('avatarPresetGrid')?.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-avatar-preset]');
       if (!btn) return;
-      currentProfile.avatar = btn.dataset.avatarPreset;
-      saveJson(STORAGE_KEYS.profile, currentProfile);
-      applyProfileToDOM();
-      showToast('Avatar preset applied!', 'fa-wand-magic-sparkles');
+      const src = btn.dataset.avatarPreset;
+      await loadCropImage(src, 'Preset loaded — crop or Apply & Save', true);
+      showToast('Preset loaded in cropper — click Apply & Save', 'fa-wand-magic-sparkles');
     });
 
     // Accent Swatches
     document.querySelectorAll('#accentSwatches .swatch').forEach((btn) => {
       btn.addEventListener('click', () => {
         applyAccent(btn.dataset.accent);
+        renderCropCanvas();
         showToast(`Theme accent changed to ${btn.title}`, 'fa-palette');
       });
     });
@@ -1195,6 +1477,7 @@
     renderProjects('all');
     initParticles();
     initScrollEffects();
+    initCropperInteractions();
     bindEvents();
   }
 

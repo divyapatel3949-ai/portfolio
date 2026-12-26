@@ -169,9 +169,9 @@
 
             <div class="avatar-frame">
               <img src="assets/profile.png" alt="Divya Patel" id="heroAvatarImg" class="hero-avatar" />
-              <button type="button" class="avatar-edit-overlay" id="avatarEditBtn" aria-label="Change profile photo or details">
-                <i class="fa-solid fa-camera"></i>
-                <span>Change Photo</span>
+              <button type="button" class="avatar-edit-overlay" id="avatarEditBtn" aria-label="Change and crop profile photo">
+                <i class="fa-solid fa-crop-simple"></i>
+                <span>Change &amp; Crop</span>
               </button>
             </div>
 
@@ -733,63 +733,89 @@
 
     <div class="drawer-tabs" role="tablist" aria-label="Profile Studio tabs">
       <button type="button" class="drawer-tab active" data-drawer-tab="photo" role="tab" aria-selected="true">
-        <i class="fa-solid fa-image"></i> Photo &amp; Theme
+        <i class="fa-solid fa-crop-simple"></i> Photo &amp; Crop
       </button>
       <button type="button" class="drawer-tab" data-drawer-tab="details" role="tab" aria-selected="false">
         <i class="fa-solid fa-pen-to-square"></i> Edit Details
       </button>
       <button type="button" class="drawer-tab" data-drawer-tab="profiles" role="tab" aria-selected="false">
-        <i class="fa-solid fa-users"></i> Switch Profiles
+        <i class="fa-solid fa-users"></i> Profiles
       </button>
     </div>
 
     <div class="drawer-body">
-      <!-- Tab 1: Photo & Theme -->
+      <!-- Tab 1: Unified Photo Changer, Cropper & Theme -->
       <div class="drawer-panel active" data-drawer-panel="photo">
-        <div class="photo-editor-box">
-          <div class="photo-preview-wrap">
-            <img src="assets/profile.png" alt="Preview" id="studioAvatarPreview" />
+        <div class="photo-cropper-card" id="photoCropperCard">
+          <div class="cropper-card-head">
+            <div>
+              <strong><i class="fa-solid fa-crop-simple accent"></i> Photo &amp; Crop Studio</strong>
+              <span>Drag to adjust · Scroll or slide to zoom</span>
+            </div>
+            <span class="crop-zoom-badge" id="cropZoomBadge">100%</span>
           </div>
-          <div class="photo-controls">
-            <label class="btn btn-primary btn-sm upload-label">
-              <i class="fa-solid fa-upload"></i> Upload Photo
-              <input type="file" id="avatarFileInput" accept="image/*" hidden />
-            </label>
-            <button type="button" class="btn btn-secondary btn-sm" id="resetPhotoBtn">
-              <i class="fa-solid fa-rotate-left"></i> Default Photo
+
+          <div class="crop-stage" id="cropStage" title="Drag to reposition or drop an image file here">
+            <canvas id="cropCanvas" width="520" height="520" aria-label="Interactive circular photo cropper"></canvas>
+            <div class="crop-drop-overlay" id="cropDropOverlay" aria-hidden="true">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Drop image to load</span>
+            </div>
+          </div>
+
+          <div class="crop-slider-row">
+            <button type="button" class="crop-tool-btn" id="cropZoomOutBtn" title="Zoom out" aria-label="Zoom out">
+              <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <input type="range" id="cropZoomSlider" class="crop-zoom-slider" min="1" max="3" step="0.02" value="1" aria-label="Zoom level" />
+            <button type="button" class="crop-tool-btn" id="cropZoomInBtn" title="Zoom in" aria-label="Zoom in">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
             </button>
           </div>
-          <p class="helper-text">JPG, PNG or WebP — auto-optimized and saved locally in your browser.</p>
+
+          <div class="crop-toolbar" role="group" aria-label="Image transform tools">
+            <button type="button" class="crop-tool-btn" id="cropRotateLeftBtn" title="Rotate 90° left" aria-label="Rotate left 90 degrees">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button type="button" class="crop-tool-btn" id="cropRotateRightBtn" title="Rotate 90° right" aria-label="Rotate right 90 degrees">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button type="button" class="crop-tool-btn" id="cropFlipXBtn" title="Flip horizontal" aria-label="Flip horizontally">
+              <i class="fa-solid fa-left-right"></i>
+            </button>
+            <button type="button" class="crop-tool-btn" id="cropResetViewBtn" title="Center &amp; reset crop" aria-label="Center and reset crop">
+              <i class="fa-solid fa-arrows-to-dot"></i>
+            </button>
+          </div>
+
+          <div class="crop-primary-actions">
+            <label class="btn btn-secondary btn-sm upload-label">
+              <i class="fa-solid fa-folder-open"></i> Change Photo
+              <input type="file" id="avatarFileInput" accept="image/*" hidden />
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="applyCroppedPhotoBtn">
+              <i class="fa-solid fa-check"></i> Apply &amp; Save
+            </button>
+          </div>
+
+          <div class="crop-secondary-actions">
+            <button type="button" class="crop-link-btn" id="resetPhotoBtn">
+              <i class="fa-solid fa-clock-rotate-left"></i> Restore Default
+            </button>
+            <span class="crop-status-text" id="cropStatusText">JPG, PNG, WebP · Auto-saved</span>
+          </div>
         </div>
 
         <div class="field-group">
-          <label for="avatarUrlInput">Or paste an image URL</label>
+          <label for="avatarUrlInput">Or load from an image URL</label>
           <div class="input-with-btn">
-            <input type="url" id="avatarUrlInput" placeholder="https://example.com/my-photo.jpg" />
-            <button type="button" class="btn btn-secondary btn-sm" id="applyAvatarUrlBtn">Apply</button>
-          </div>
-        </div>
-
-        <div class="field-row-2">
-          <div class="field-group">
-            <label for="avatarFitSelect">Photo Fit</label>
-            <select id="avatarFitSelect">
-              <option value="cover">Cover (Crop to fill)</option>
-              <option value="contain">Contain (Show full)</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="avatarPositionSelect">Focus Position</label>
-            <select id="avatarPositionSelect">
-              <option value="center top">Top (Face focus)</option>
-              <option value="center center">Center</option>
-              <option value="center bottom">Bottom</option>
-            </select>
+            <input type="url" id="avatarUrlInput" placeholder="https://.../photo.jpg" />
+            <button type="button" class="btn btn-secondary btn-sm" id="applyAvatarUrlBtn">Load</button>
           </div>
         </div>
 
         <div class="field-group">
-          <label>Quick Avatar Presets</label>
+          <label>Quick Avatar Presets (click to load &amp; crop)</label>
           <div class="avatar-preset-grid" id="avatarPresetGrid">
             <!-- Populated by script.js -->
           </div>
